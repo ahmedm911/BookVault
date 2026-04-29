@@ -1,0 +1,96 @@
+/* =========================================================
+   BookVault — variables.css
+   Shared design tokens used across all pages
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── Core Palette ─────────────────────── */
+  --bg-void:       #0D1117;
+  --bg-deep:       #111827;
+  --bg-panel:      #161D2B;
+  --bg-card:       #1C2535;
+  --bg-elevated:   #232D40;
+  --border:        rgba(255,255,255,0.07);
+  --border-hover:  rgba(245,158,11,0.4);
+
+  /* ── Accent Colors ──────────────────── */
+  --amber:         #F59E0B;
+  --amber-dim:     #B57B09;
+  --amber-glow:    rgba(245,158,11,0.15);
+  --coral:         #E05C3A;
+  --coral-dim:     #B8472C;
+  --teal:          #2DD4BF;
+  --violet:        #8B5CF6;
+
+  /* ── Text ───────────────────────────── */
+  --text-primary:  #F0EBE3;
+  --text-secondary:#9CA8BB;
+  --text-muted:    #5A6478;
+  --text-accent:   #F59E0B;
+
+  /* ── Status Colors ──────────────────── */
+  --green:         #10B981;
+  --green-bg:      rgba(16,185,129,0.12);
+  --blue:          #3B82F6;
+  --blue-bg:       rgba(59,130,246,0.12);
+  --orange:        #F97316;
+  --orange-bg:     rgba(249,115,22,0.12);
+  --red:           #EF4444;
+  --red-bg:        rgba(239,68,68,0.12);
+
+  /* ── Typography ─────────────────────── */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Outfit', system-ui, sans-serif;
+
+  /* ── Spacing ────────────────────────── */
+  --radius-sm:    6px;
+  --radius-md:    12px;
+  --radius-lg:    20px;
+  --radius-xl:    28px;
+
+  /* ── Shadows ────────────────────────── */
+  --shadow-card:  0 4px 24px rgba(0,0,0,0.4);
+  --shadow-float: 0 16px 48px rgba(0,0,0,0.6);
+  --shadow-glow:  0 0 30px rgba(245,158,11,0.2);
+
+  /* ── Transitions ─────────────────────── */
+  --ease:         cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base Reset ──────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--amber-glow);
+  color: var(--amber);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Utility Classes ─────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BookVault — Sign Out</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-void);
+      font-family: var(--font-body);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative background blobs */
+    body::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(245,158,11,0.05), transparent 70%);
+      top: -100px; left: -100px;
+      border-radius: 50%;
+    }
+    body::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(224,92,58,0.04), transparent 70%);
+      bottom: -80px; right: -80px;
+      border-radius: 50%;
+    }
+
+    /* Grid overlay */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    /* Card */
+    .logout-card {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 48px 52px;
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      box-shadow: var(--shadow-float);
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Icon circle */
+    .logout-icon-wrap {
+      width: 80px; height: 80px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: var(--red-bg);
+      border: 2px solid rgba(239,68,68,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      animation: iconBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.06); }
+    }
+
+    /* User greeting */
+    .logout-user-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+
+    .logout-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .logout-message {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    /* Stats summary */
+    .logout-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 36px;
+      padding: 20px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .ls-item { text-align: center; }
+    .ls-val {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--amber);
+      display: block;
+    }
+    .ls-lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Buttons */
+    .logout-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-confirm-logout {
+      padding: 13px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--red);
+      color: white;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-confirm-logout:hover {
+      background: #DC2626;
+      transform: translateY(-1px);
+    }
+
+    .btn-stay {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-stay:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+    /* Countdown bar */
+    .countdown-wrap { margin-top: 20px; }
+    .countdown-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .countdown-bar-bg {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .countdown-bar {
+      height: 100%;
+      background: var(--amber);
+      border-radius: 2px;
+      width: 100%;
+      transition: width 1s linear;
+    }
+
+    /* Success state */
+    .success-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .success-state.show { display: flex; }
+    .success-icon { font-size: 3rem; animation: pop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+    @keyframes pop { from{transform:scale(0)} to{transform:scale(1)} }
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--text-primary);
+    }
+    .success-msg {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Brand watermark at bottom */
+    .logout-brand {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .logout-brand span { color: var(--amber); }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <div class="logout-card" id="logout-card">
+
+    <!-- Normal state -->
+    <div id="confirm-state">
+      <div class="logout-icon-wrap">🚪</div>
+
+      <div class="logout-user-name" id="logout-user-name">Signing out</div>
+      <h1 class="logout-title">See you next time!</h1>
+      <p class="logout-message">
+        You're about to sign out of BookVault.<br />
+        Your library will be right here when you return.
+      </p>
+
+      <!-- Quick stats summary -->
+      <div class="logout-stats">
+        <div class="ls-item">
+          <span class="ls-val" id="ls-total">0</span>
+          <span class="ls-lbl">Books</span>
+        </div>
+        <div class="ls-item">
+          <span class="ls-val" id="ls-read">0</span>
+          <span class="ls-lbl">Finished</span>
+        </div>
+        <div class="ls-item">
+          <span class="ls-val" id="ls-unread">0</span>
+          <span class="ls-lbl">To Read</span>
+        </div>
+      </div>
+
+      <div class="logout-btns">
+        <button class="btn-confirm-logout" id="btn-confirm-logout">
+          🚪 Yes, Sign Me Out
+        </button>
+        <button class="btn-stay" id="btn-stay">
+          ← Stay in My Library
+        </button>
+      </div>
+
+      <div class="countdown-wrap">
+        <div class="countdown-text" id="countdown-text">Auto sign-out in <strong id="countdown-num">30</strong>s</div>
+        <div class="countdown-bar-bg">
+          <div class="countdown-bar" id="countdown-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success state (shown after logout) -->
+    <div class="success-state" id="success-state">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Signed out successfully</div>
+      <div class="success-msg">Redirecting to the login page…</div>
+    </div>
+
+  </div>
+
+  <div class="logout-brand">Book<span>Vault</span></div>
+
+  <script>
+    // ── Load session & stats ──────────────────
+    const sessionRaw = localStorage.getItem('bv_current_user');
+    const session    = sessionRaw ? JSON.parse(sessionRaw) : null;
+
+    if (!session) {
+      // Already logged out
+      window.location.replace('login.html');
+    }
+
+    // Show user name
+    const nameEl = document.getElementById('logout-user-name');
+    if (session && nameEl) nameEl.textContent = `Hi, ${session.name.split(' ')[0]}`;
+
+    // Load book stats for this user
+    function getStats() {
+      try {
+        const books = JSON.parse(localStorage.getItem(`bv_books_${session.id}`)) || [];
+        return {
+          total:  books.length,
+          read:   books.filter(b => b.status === 'read').length,
+          unread: books.filter(b => b.status !== 'read').length
+        };
+      } catch { return { total: 0, read: 0, unread: 0 }; }
+    }
+
+    const stats = getStats();
+    document.getElementById('ls-total').textContent  = stats.total;
+    document.getElementById('ls-read').textContent   = stats.read;
+    document.getElementById('ls-unread').textContent = stats.unread;
+
+    // ── Logout action ─────────────────────────
+    function doLogout() {
+      localStorage.removeItem('bv_current_user');
+
+      // Show success state
+      document.getElementById('confirm-state').style.display  = 'none';
+      document.getElementById('success-state').classList.add('show');
+
+      // Redirect after 1.5s
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 1500);
+    }
+
+    document.getElementById('btn-confirm-logout').addEventListener('click', () => {
+      clearInterval(countdownInterval);
+      doLogout();
+    });
+
+    document.getElementById('btn-stay').addEventListener('click', () => {
+      clearInterval(countdownInterval);
+      window.location.href = 'dashboard.html';
+    });
+
+    // ── Auto-logout countdown (30 seconds) ───
+    let remaining = 30;
+    const countdownNum = document.getElementById('countdown-num');
+    const countdownBar = document.getElementById('countdown-bar');
+    const countdownText = document.getElementById('countdown-text');
+
+    const countdownInterval = setInterval(() => {
+      remaining--;
+      countdownNum.textContent = remaining;
+      countdownBar.style.width = `${(remaining / 30) * 100}%`;
+
+      if (remaining <= 0) {
+        clearInterval(countdownInterval);
+        doLogout();
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

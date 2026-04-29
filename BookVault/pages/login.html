@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BookVault — Sign In</title>
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body class="auth-page">
+
+  <!-- ═══ LEFT: MURAL PANEL ═══ -->
+  <div class="auth-mural">
+    <div class="mural-brand">
+      <span class="mural-icon">📚</span>
+      <span class="mural-name">Book<span>Vault</span></span>
+    </div>
+
+    <div class="mural-artwork">
+      <div class="mural-big-icon">📖</div>
+      <h2 class="mural-headline">
+        Your personal<br /><em>reading universe</em>
+      </h2>
+      <p class="mural-sub">
+        Track every book you've read, every story you've loved,
+        and every page waiting ahead.
+      </p>
+      <div class="mural-stats">
+        <div class="stat-pill"><div class="dot"></div> Track your library</div>
+        <div class="stat-pill"><div class="dot"></div> Rate & review</div>
+        <div class="stat-pill"><div class="dot"></div> Filter by status</div>
+      </div>
+    </div>
+
+    <div class="mural-footer">© 2024 BookVault · All rights reserved</div>
+  </div>
+
+  <!-- ═══ RIGHT: FORM PANEL ═══ -->
+  <div class="auth-form-panel">
+    <div class="auth-form-wrap">
+
+      <!-- Mobile logo (hidden on desktop) -->
+      <div class="mobile-logo">
+        <span class="ml-icon">📚</span>
+        <span class="ml-name">BookVault</span>
+      </div>
+
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">
+        Don't have an account?
+        <a href="register.html">Create one free →</a>
+      </p>
+
+      <!-- Alert banner -->
+      <div id="login-alert" class="auth-alert" role="alert"></div>
+
+      <form id="login-form" novalidate autocomplete="on">
+        <div class="field-group">
+
+          <!-- Email -->
+          <div class="field">
+            <label for="login-email">Email Address</label>
+            <div class="field-input-wrap">
+              <span class="field-icon">✉️</span>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <span class="field-error"></span>
+          </div>
+
+          <!-- Password -->
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="field-input-wrap">
+              <span class="field-icon">🔒</span>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="pw-toggle" id="pw-toggle" title="Toggle password">👁️</button>
+            </div>
+            <span class="field-error"></span>
+          </div>
+
+        </div>
+
+        <!-- Remember me + Forgot -->
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="remember-me" />
+            <span class="checkbox-label">Remember me</span>
+          </label>
+          <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary" id="btn-login">
+          <span class="btn-spinner"></span>
+          <span class="btn-text">Sign In</span>
+        </button>
+
+      </form>
+
+      <p class="terms-note" style="margin-top:28px;">
+        By signing in you agree to our
+        <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      </p>
+
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>

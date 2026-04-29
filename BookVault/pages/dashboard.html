@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BookVault — My Library</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <!-- guard.js MUST load first to protect this page -->
+  <script src="../js/guard.js"></script>
+</head>
+<body class="dash-page">
+
+  <!-- ══════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <span class="sb-icon">📚</span>
+      <span class="sb-name">Book<span>Vault</span></span>
+    </div>
+
+    <!-- User info -->
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebar-avatar">U</div>
+      <div class="user-info">
+        <div class="user-name"  id="sidebar-name">Loading…</div>
+        <div class="user-email" id="sidebar-email"></div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav">
+      <span class="nav-section-label">Library</span>
+
+      <a class="nav-link active" href="#" data-filter="all" onclick="navClick(this,'all')">
+        <span class="nav-icon">🏠</span>
+        All Books
+        <span class="nav-badge" id="nav-badge-all">0</span>
+      </a>
+
+      <a class="nav-link" href="#" data-filter="unread" onclick="navClick(this,'unread')">
+        <span class="nav-icon">📖</span>
+        Want to Read
+      </a>
+
+      <a class="nav-link" href="#" data-filter="reading" onclick="navClick(this,'reading')">
+        <span class="nav-icon">🔖</span>
+        Currently Reading
+      </a>
+
+      <a class="nav-link" href="#" data-filter="read" onclick="navClick(this,'read')">
+        <span class="nav-icon">✅</span>
+        Finished
+      </a>
+
+      <span class="nav-section-label">Actions</span>
+
+      <button class="nav-link" id="btn-nav-add">
+        <span class="nav-icon">➕</span>
+        Add New Book
+      </button>
+
+    </nav>
+
+    <!-- Logout -->
+    <div class="sidebar-footer">
+      <button class="btn-logout" id="btn-logout">
+        <span class="nav-icon">🚪</span>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile toggle + backdrop -->
+  <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════ -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h2 id="topbar-greeting">My Library</h2>
+        <p>Manage your personal book collection</p>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="topbar-search"
+            class="topbar-search"
+            placeholder="Search books…"
+          />
+        </div>
+        <button class="btn-add-book" id="btn-open-modal">
+          ＋ Add Book
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="page-content">
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(245,158,11,0.15)">📚</div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total Books</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(16,185,129,0.15)">✅</div>
+          <div class="stat-value" id="stat-read">0</div>
+          <div class="stat-label">Books Read</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(59,130,246,0.15)">🔖</div>
+          <div class="stat-value" id="stat-reading">0</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon-wrap" style="background:rgba(249,115,22,0.15)">📖</div>
+          <div class="stat-value" id="stat-unread">0</div>
+          <div class="stat-label">To Read</div>
+        </div>
+
+      </div>
+
+      <!-- Book Section -->
+      <div class="section-toolbar">
+        <h3 class="section-title">My Collection</h3>
+        <div class="toolbar-controls">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="unread">Want to Read</button>
+          <button class="filter-btn" data-filter="reading">Reading</button>
+          <button class="filter-btn" data-filter="read">Finished</button>
+        </div>
+      </div>
+
+      <!-- Book grid -->
+      <div id="book-grid" class="book-grid"></div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state show">
+        <div class="empty-icon">📭</div>
+        <div class="empty-title">Your library is empty</div>
+        <div class="empty-sub">Add your first book using the button above and start building your collection.</div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       ADD BOOK MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-heading">Add a New Book</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <form id="modal-form" novalidate>
+
+        <div class="modal-field">
+          <label for="modal-title-input">Book Title *</label>
+          <input type="text" id="modal-title-input" placeholder="e.g. The Great Gatsby" required />
+        </div>
+
+        <div class="modal-field">
+          <label for="modal-author-input">Author *</label>
+          <input type="text" id="modal-author-input" placeholder="e.g. F. Scott Fitzgerald" required />
+        </div>
+
+        <div class="modal-row">
+          <div class="modal-field">
+            <label for="modal-genre">Genre</label>
+            <select id="modal-genre">
+              <option>Fiction</option>
+              <option>Non-Fiction</option>
+              <option>Science</option>
+              <option>History</option>
+              <option>Fantasy</option>
+              <option>Biography</option>
+              <option>Self-Help</option>
+              <option>Mystery</option>
+              <option>Romance</option>
+              <option>Thriller</option>
+              <option>Science Fiction</option>
+              <option>Philosophy</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="modal-year">Year Published</label>
+            <input type="number" id="modal-year" placeholder="e.g. 1925" min="1000" max="2099" />
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <label for="modal-status">Reading Status</label>
+          <select id="modal-status">
+            <option value="unread">📖 Want to Read</option>
+            <option value="reading">🔖 Currently Reading</option>
+            <option value="read">✅ Finished</option>
+          </select>
+        </div>
+
+        <div class="modal-field">
+          <label>Your Rating</label>
+          <div class="modal-stars" id="modal-stars">
+            <span class="modal-star" data-val="1">★</span>
+            <span class="modal-star" data-val="2">★</span>
+            <span class="modal-star" data-val="3">★</span>
+            <span class="modal-star" data-val="4">★</span>
+            <span class="modal-star" data-val="5">★</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="modal-btn-cancel" id="modal-cancel">Cancel</button>
+          <button type="submit"  class="modal-btn-save">Save Book</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    // Sidebar nav click helper
+    function navClick(el, filter) {
+      event.preventDefault();
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      el.classList.add('active');
+      // Sync filter buttons
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === filter);
+      });
+      activeFilter = filter;
+      renderBooks();
+    }
+  </script>
+</body>
+</html>
